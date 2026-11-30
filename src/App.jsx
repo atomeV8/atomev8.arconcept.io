@@ -4,6 +4,7 @@ import './App.css'
 
 function App() {
   const [name, setName] = useState("");
+  const [showName, setShowName] = useState("");
   const [idea, setIdea] = useState("");
   const [submitMessage, setSubmitMessage] = useState(null);
 
@@ -13,15 +14,10 @@ function App() {
   function handleIdeaChange(e) {
     setIdea(e.target.value);
   }
-
-  async function getInstruments() {
-    /*const { data, error } = await supabase.from('ideas').select('*')
-    if (error) {
-      console.error(error)
-      return
-    }
-    console.log(data)*/
+  function handleShowNameChange(e) {
+    setShowName(e.target.value);
   }
+
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -32,7 +28,7 @@ function App() {
         id: crypto.randomUUID(),
         idea,
         author: name,
-        author_shown: false,
+        author_shown: showName,
         status: 0,
       });
       if (error) throw error;
@@ -56,6 +52,9 @@ function App() {
           onChange={handleNameChange}
         />
       </label>
+      <label>Afficher le nom:
+        <input type="checkbox" value={showName} onChange={handleShowNameChange}></input>
+      </label>
       <p />
       <label>Idée:
         <input
@@ -70,7 +69,6 @@ function App() {
       {submitMessage && (
         <p role={submitMessage.isError ? 'alert' : 'status'}>{submitMessage.text}</p>
       )}
-      <button type="button" onClick={getInstruments}>test</button>
     </form>
   )
 }
